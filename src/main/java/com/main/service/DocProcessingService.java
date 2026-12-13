@@ -11,6 +11,10 @@ import org.springframework.web.multipart.MultipartFile;
 public class DocProcessingService {
 	
 	private Tika tika=new Tika();
+	// Tika returns only the first 100,000 characters by default; -1 removes the limit
+		{
+			tika.setMaxStringLength(-1);
+		}
 	
 	public String extractText(MultipartFile file) throws IOException, TikaException{
 		return tika.parseToString(file.getInputStream());

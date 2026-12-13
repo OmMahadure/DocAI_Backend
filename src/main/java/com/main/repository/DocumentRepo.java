@@ -9,8 +9,8 @@ import com.main.entity.Document;
 
 public interface DocumentRepo extends JpaRepository<Document, Long> {
 		
-	//This finds the document with the latest upload time
-	Optional<Document> findTopByOrderByUploadedAtDesc();
+	//This finds the given user's document with the latest upload time
+		Optional<Document> findTopByUserIdOrderByUploadedAtDesc(Long userId);
 	
 	List<Document> findByUserId(Long userId);
 	

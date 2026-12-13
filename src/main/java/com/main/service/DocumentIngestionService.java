@@ -22,6 +22,11 @@ public class DocumentIngestionService {
 	
 	private Tika tika=new Tika();
 	
+	// Tika returns only the first 100,000 characters by default; -1 removes the limit
+		{
+			tika.setMaxStringLength(-1);
+		}
+	
 	public DocumentIngestionService(ChunkingService chunkingService, GeminiEmbeddingService geminiEmbeddingService, QdrantService qdrantService,DocumentService documentService) {
 		this.chunkingService = chunkingService;
 		this.geminiEmbeddingService = geminiEmbeddingService;
@@ -94,6 +99,7 @@ public class DocumentIngestionService {
 				 System.out.println(
 					        "Qdrant insertion successful for chunk " + (i + 1)
 					    );
+				 Thread.sleep(2100);
 				
 			}
 			return chunks.size();

@@ -48,10 +48,10 @@ public List<Document> getAllDocuments(Long userId){
 		return documnetRepo.findByUserId(userId);
 	}
 
-public Document getLatestDocument() {
+public Document getLatestDocument(Long userId) {
 
     return documnetRepo
-            .findTopByOrderByUploadedAtDesc()
+            .findTopByUserIdOrderByUploadedAtDesc(userId)
             .orElse(null);
 }
 

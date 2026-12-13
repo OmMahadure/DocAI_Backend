@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -11,6 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.main.dto.SearchResult;
 import com.main.entity.Document;
+import com.main.entity.User;
+import com.main.repository.UserRepo;
 import com.main.service.DocumentService;
 import com.main.service.QdrantSearchService;
 
@@ -20,16 +23,22 @@ public class SearchController {
 		
 		private QdrantSearchService qdrantSearchService;
 		private DocumentService documentService;
-		public SearchController(QdrantSearchService qdrantSearchService, DocumentService documentService) {
-			
+		private UserRepo userRepo;
+		public SearchController(QdrantSearchService qdrantSearchService, DocumentService documentService, UserRepo userRepo) {
+		 						
 			this.qdrantSearchService = qdrantSearchService;
-				this.documentService=documentService;
+			this.documentService=documentService;
+			this.userRepo=userRepo;
+
 		}
 		
 		@GetMapping
-		public ResponseEntity<?> search(@RequestParam String query){
+		public ResponseEntity<?> search(@RequestParam String query,Authentication authentication){
 			
-			Document latestDocument=documentService.getLatestDocument();
+			User user=userRepo.findByEmail(authentication.getName())
+										.orElseThrow(()-> new RuntimeException("User not found"));
+								
+			Document latestDocument=documentService.getLatestDocument(user.getId());
 			if(latestDocument==null) {
 				return ResponseEntity.badRequest().body(
 															Map.of(

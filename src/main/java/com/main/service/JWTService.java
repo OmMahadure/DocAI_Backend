@@ -24,7 +24,7 @@ public class JWTService {
 	
 }
 	public String generateToken(Long userId, String email) {
-		 long expiration = 1000L * 60 * 60 * 24; // 24 hour
+		 long expiration = 1000L * 60 * 60 *6; // 6 hour
 
 	        return Jwts.builder()
 	                .subject(email)
